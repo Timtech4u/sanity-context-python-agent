@@ -1,0 +1,40 @@
+[project]
+name = "sanity-context-agent"
+version = "0.1.0"
+description = "A Python tool-calling agent for Sanity Context MCP"
+readme = "README.md"
+authors = [
+    { name = "Timothy Olaleke", email = "timothyolaleke@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28,<1",
+    "jsonschema>=4.26,<5",
+    "mcp>=1.26,<2",
+]
+
+[project.scripts]
+sanity-agent = "sanity_context_agent.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.4.1.post1",
+    "ruff>=0.17.4",
+]
